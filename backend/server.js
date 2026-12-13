@@ -12,6 +12,7 @@ const { startScheduler } = require('./jobs/monitorScheduler');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.set('trust proxy', 1);
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, '../frontend/views'));
 
@@ -34,6 +35,10 @@ app.get('/', (req, res) => {
     return res.redirect('/api/monitors/dashboard');
   }
   res.render('landing');
+});
+
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
 });
 
 app.get('/test-db', async (req, res) => {
